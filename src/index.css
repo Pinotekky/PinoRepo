@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #090909;
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: #090909;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: #c9a968;
+    color: #090909;
+  }
+}
+
+.gold-button {
+  border: 1px solid rgb(201 169 104 / 55%);
+  background: linear-gradient(110deg, transparent 0%, transparent 50%, #c9a968 50%, #c9a968 100%);
+  background-size: 220% 100%;
+  background-position: 0 0;
+  transition: color 350ms ease, background-position 450ms cubic-bezier(.2,.75,.3,1), border-color 350ms ease;
+}
+
+.gold-button:hover {
+  color: #090909;
+  border-color: #c9a968;
+  background-position: 100% 0;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  background: #c9a968;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.carousel-control {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(17 17 17 / 25%);
+  transition: color 250ms ease, background 250ms ease;
+}
+
+.carousel-control:hover {
+  color: #efeae0;
+  background: #111;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(218 187 122 / 55%);
+  border-radius: 50%;
+  color: #dabb7a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+
+.hero-copy {
+  animation: rise-in 850ms cubic-bezier(.2,.75,.3,1) both;
+}
+
+.car-copy {
+  animation: fade-right 500ms ease both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
